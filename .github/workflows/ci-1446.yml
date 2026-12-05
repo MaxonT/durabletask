@@ -1,0 +1,21 @@
+name: ci-1446-check
+on:
+  push:
+    branches: ['tmp/ci-*']
+  workflow_dispatch:
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Azure/durabletask
+          ref: 80782a9b6b9ff19525fe72c2c66e635abb741fd2
+          fetch-depth: 1
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - name: Test head 80782a9 on net8.0
+        run: dotnet test test/DurableTask.Core.Tests/DurableTask.Core.Tests.csproj --framework net8.0 --logger "trx;LogFileName=net8.trx" --logger "console;verbosity=normal"
